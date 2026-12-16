@@ -23,7 +23,7 @@
 <p>
 <a href="#why-this-exists">Why This Exists</a> ·
 <a href="#quick-start">Quick Start</a> ·
-<a href="#research-design-macros">Design Macros</a> ·
+<a href="#built-in-study-templates">Study Templates</a> ·
 <a href="#example-compiled-study-flow">Flow Preview</a> ·
 <a href="#qualtrics-guardrails">Guardrails</a> ·
 <a href="#share--contribute">Share</a>
@@ -35,15 +35,15 @@
 
 ## Why This Exists
 
-Hand-clicking complex studies in Qualtrics takes hours and fails in subtle ways you often only catch after launch. **Qualtrics QSF Builder** gives UX researchers an open-source Agent Skill and zero-dependency Python toolchain (compiler, hard-gate linter, and offline respondent simulator) calibrated against live Qualtrics 2026 imports, Preview walkthroughs, and Data & Analysis CSV exports (`_DO` viewing-order columns).
+Hand-clicking complex studies in Qualtrics takes hours and breaks in subtle ways you often only catch after launch. **Qualtrics QSF Builder** turns a plain study brief into a ready-to-import Qualtrics `.qsf` file, automatically checks it for hidden Qualtrics errors before saving, and runs 200 simulated test respondents through your logic and randomization before you ever upload it. Every schema was tested live against Qualtrics 2026 imports, Preview walkthroughs, and CSV exports (including viewing-order `_DO` columns).
 
 | Workflow | Hand-Clicking Qualtrics UI | Qualtrics QSF Builder |
 |---|---|---|
-| **Concept Batching & Counterbalancing** | Manually clone blocks, wire randomizer groups, hope carryover balances | One macro generates exact **Williams Latin Square** or **BIBD** groups reusing `BL_` blocks so every concept lands in identical export columns |
-| **MaxDiff Studies** | Requires the paid XM add-on or tedious manual matrix setup | Balanced versioned `Matrix/MaxDiff` tasks with automatic row and column mutual exclusion |
-| **Logic & Carry Forward** | Silent typos (`InPageDisplayLogic` vs `DisplayLogic`, broken locators) | Symbolic slugs compiled deterministically + **35+ hard-gate lint checks** before output |
-| **Pre-Launch QA** | Click through Preview repeatedly hoping no branch or block is broken | **Offline Monte Carlo simulator** runs 200+ synthetic respondents verifying reachability, screen-outs, and cell balance |
-| **Portability & Setup** | Tied to enterprise API tokens or limited TXT imports | Offline `.qsf` output on stock Python 3.9+ stdlib (zero `pip install` required) |
+| **Concept Batching & Counterbalancing** | Manually clone blocks, wire randomizer groups, hope carryover balances | Automatically generates exact **Williams Latin Square** or **BIBD** rotations reusing the same concept blocks so every concept lands in clean, consistent export columns |
+| **MaxDiff Studies** | Requires the paid XM add-on or tedious manual matrix setup | Builds balanced versioned `Matrix/MaxDiff` tasks with automatic Best/Worst mutual exclusion |
+| **Logic & Carry Forward** | Easy to hit silent bugs (broken in-page logic, typos in carry-forward rules) | Writes readable question names, converts them reliably, and runs **35+ automatic error checks** before saving the `.qsf` |
+| **Pre-Launch QA** | Click through Preview over and over hoping no branch or block is broken | Runs **200 automated test respondents** through your survey in seconds to verify every block is reachable, screen-outs fire, and randomizer arms stay balanced |
+| **Setup & Portability** | Needs enterprise API keys or limited plain-text imports | Generates a standalone `.qsf` file with nothing extra to install (runs on standard Python already on macOS/Claude) |
 
 ---
 
@@ -77,7 +77,7 @@ flowchart TD
 
 - **Option 1: Search the Official Claude Directory (1-click install)**
   Open **Customize > Browse Directory**, search **"Qualtrics QSF Builder"**, and click **Install**. *(Submitted for Anthropic review; installs the zero-script Directory edition.)*
-- **Option 2: Manual ZIP Upload (available immediately, includes the bundled Python compiler, linter, and simulator)**
+- **Option 2: Manual ZIP Upload (available immediately, includes the local `.qsf` builder, error checker, and test-respondent simulator)**
   1. Download **[`qualtrics-qsf-builder-v2.zip`](https://github.com/mrmoo-jpg/qualtrics-qsf-builder/releases/download/v2.0.0/qualtrics-qsf-builder-v2.zip)** from Releases.
   2. Open **Settings > Capabilities** and toggle ON **Code execution and file creation**.
   3. Open **Customize > Skills > `+` > Upload a skill**, select `qualtrics-qsf-builder-v2.zip`, and toggle it **ON**.
@@ -108,30 +108,30 @@ cp -R skills/qualtrics-qsf-builder ~/.claude/skills/qualtrics-qsf-builder
 cp -R skills/qualtrics-qsf-builder ~/.gemini/config/skills/qualtrics-qsf-builder
 ```
 
-### Standalone Python CLI (Zero External Dependencies)
+### Standalone Python CLI (Nothing Extra to Install)
 ```bash
-# 1. Compile a Study Spec into a hard-linted .qsf, Markdown codebook, and Mermaid flow diagram
+# 1. Build a validated .qsf file, Markdown codebook, and Mermaid flow diagram
 python3 skills/qualtrics-qsf-builder/scripts/qsf_compiler.py \
   skills/qualtrics-qsf-builder/references/examples/concept-batching-study.json \
   -o study.qsf --codebook codebook.md --flow flow.mmd
 
-# 2. Simulate 200 synthetic respondents (reachability, screen-outs, randomizer balance)
+# 2. Run 200 simulated test respondents (checks reachability, screen-outs, and randomization balance)
 python3 skills/qualtrics-qsf-builder/scripts/qsf_simulator.py study.qsf --runs 200
 
-# 3. Inspect or lint any existing .qsf file
+# 3. Inspect or error-check any existing .qsf file
 python3 skills/qualtrics-qsf-builder/scripts/qsf_inspect.py study.qsf --mermaid --lint
 ```
 
 ---
 
-## Research Design Macros
+## Built-In Study Templates
 
-| Macro | Modes / Options | What It Compiles |
+| Template | Modes / Options | What It Builds |
 |---|---|---|
-| **`concept_batcher`** | `flat_k_of_n`, `grouped_batches`, `williams_latin_square`, `bibd` | Balanced `Group`s inside `BlockRandomizer(SubSet: 1, EvenPresentation: true)` reusing stimulus `BL_` blocks, with `Timing`, `assigned_batch`, and `concept_order` Embedded Data |
-| **`maxdiff`** | `items`, `items_per_set`, `tasks_per_respondent`, `versions` | Balanced versioned `Matrix/MaxDiff` tasks (`ExclusiveAnswer: true` on all rows and columns) with `md_v{v}_t{t}` export tags |
-| **`ab_factorial`** | Arbitrary $M \times N$ `factors` + `{{factor}}` templates | Full Cartesian cell-balanced randomizer with explicit factor `EmbeddedData` columns |
-| **`ux_scale`** | `SUS`, `UMUX_LITE`, `CSAT`, `NPS`, `HEART` (5 dimensions) | Canonical wording, exact `RecodeValues` (including SUS reverse-coding), and optional native Qualtrics `SCO` scoring |
+| **`concept_batcher`** | `flat_k_of_n`, `grouped_batches`, `williams_latin_square`, `bibd` | Balanced `Group`s inside a Qualtrics Randomizer (`Evenly Present Elements` on) reusing concept blocks, with page timers plus `assigned_batch` and `concept_order` Embedded Data |
+| **`maxdiff`** | `items`, `items_per_set`, `tasks_per_respondent`, `versions` | Balanced versioned `Matrix/MaxDiff` tasks (`ExclusiveAnswer: true` on all rows and columns) with clean `md_v{v}_t{t}` export tags |
+| **`ab_factorial`** | Any combination of experimental factors + `{{factor}}` templates | All factor combinations balanced across a single Randomizer with clean factor `EmbeddedData` columns |
+| **`ux_scale`** | `SUS`, `UMUX_LITE`, `CSAT`, `NPS`, `HEART` (5 dimensions) | Standard scale wording, exact numeric recodes (including SUS reverse-coding), and optional native Qualtrics Scoring |
 
 ---
 
