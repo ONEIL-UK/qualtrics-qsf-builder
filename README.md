@@ -15,8 +15,8 @@
 </p>
 
 <p>
-<a href="https://github.com/mrmoo-jpg/qualtrics-qsf-builder/releases/download/v2.0.0/qualtrics-qsf-builder-v2.zip"><img src="https://img.shields.io/badge/Claude_Desktop-Download_ZIP-0ea5e9?style=for-the-badge&logo=anthropic&logoColor=white" alt="Download for Claude Desktop" /></a>
-<a href="#install-in-claude-code"><img src="https://img.shields.io/badge/Claude_Code-Marketplace-1e293b?style=for-the-badge&logo=github&logoColor=white" alt="Install in Claude Code" /></a>
+<a href="https://claude.ai/customize/plugins/id/2f2816f5-aad6-4eba-8427-f5bc61bbaaed%40anthropic-plugin-directory?via=directory"><img src="https://img.shields.io/badge/Claude_Directory-1--Click_Install-0ea5e9?style=for-the-badge&logo=anthropic&logoColor=white" alt="Install from Official Claude Directory" /></a>
+<a href="https://github.com/mrmoo-jpg/qualtrics-qsf-builder/releases/download/v2.0.0/qualtrics-qsf-builder-v2.zip"><img src="https://img.shields.io/badge/Claude_Desktop-Download_ZIP-1e293b?style=for-the-badge&logo=anthropic&logoColor=white" alt="Download ZIP for Claude Desktop" /></a>
 <a href="https://github.com/mrmoo-jpg/qualtrics-qsf-builder"><img src="https://img.shields.io/badge/Star_on_GitHub-Repo-0f172a?style=for-the-badge&logo=github&logoColor=f59e0b" alt="Star on GitHub" /></a>
 </p>
 
@@ -79,8 +79,8 @@ flowchart TD
 
 ### Claude Desktop App & Claude.ai
 
-- **Option 1: Search the Official Claude Directory (1-click install)**
-  Open **Customize > Browse Directory**, search **"Unofficial Qualtrics QSF Builder"** (by Owen O'Neil), and click **Install**. *(Submitted for Anthropic review; installs the zero-script Directory edition.)*
+- **Option 1: Install from the Official Claude Directory (1-click install, live across Claude Desktop, Claude.ai, Cowork, and Claude Code)**
+  Open the **[Official Claude Directory listing](https://claude.ai/customize/plugins/id/2f2816f5-aad6-4eba-8427-f5bc61bbaaed%40anthropic-plugin-directory?via=directory)** (or go to **Customize > Browse Directory** and search **"Unofficial Qualtrics QSF Builder"**) and click **Install**. *(Installs the zero-script Directory edition.)*
 - **Option 2: Manual ZIP Upload (available immediately, includes the local `.qsf` builder, error checker, and test-respondent simulator)**
   1. Download **[`qualtrics-qsf-builder-v2.zip`](https://github.com/mrmoo-jpg/qualtrics-qsf-builder/releases/download/v2.0.0/qualtrics-qsf-builder-v2.zip)** from Releases.
   2. Open **Settings > Capabilities** and toggle ON **Code execution and file creation**.
