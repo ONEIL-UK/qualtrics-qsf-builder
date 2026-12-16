@@ -1,7 +1,7 @@
 {
   "name": "unofficial-qualtrics-qsf-builder",
   "displayName": "Unofficial Qualtrics QSF Builder by Owen O'Neil",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Build, validate, and debug Qualtrics .qsf surveys with screeners, branching, concept batching, randomization, MaxDiff, Loop & Merge, and UX scales.",
   "author": {
     "name": "Owen O'Neil",

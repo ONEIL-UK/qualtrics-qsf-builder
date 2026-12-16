@@ -80,7 +80,7 @@ flowchart TD
 ### Claude Desktop App & Claude.ai
 
 - **Option 1: Search the Official Claude Directory (1-click install)**
-  Open **Customize > Browse Directory**, search **"Qualtrics QSF Builder"**, and click **Install**. *(Submitted for Anthropic review; installs the zero-script Directory edition.)*
+  Open **Customize > Browse Directory**, search **"Unofficial Qualtrics QSF Builder"** (by Owen O'Neil), and click **Install**. *(Submitted for Anthropic review; installs the zero-script Directory edition.)*
 - **Option 2: Manual ZIP Upload (available immediately, includes the local `.qsf` builder, error checker, and test-respondent simulator)**
   1. Download **[`qualtrics-qsf-builder-v2.zip`](https://github.com/mrmoo-jpg/qualtrics-qsf-builder/releases/download/v2.0.0/qualtrics-qsf-builder-v2.zip)** from Releases.
   2. Open **Settings > Capabilities** and toggle ON **Code execution and file creation**.
@@ -198,6 +198,6 @@ If this saved you time in Qualtrics, star the repo or share it with other UX res
 <a href="https://github.com/mrmoo-jpg/qualtrics-qsf-builder/issues/new"><img src="https://img.shields.io/badge/Request_a_Pattern-Issues-14b8a6?style=for-the-badge&logo=github&logoColor=white" alt="Request a Study Pattern" /></a>
 </p>
 
-<sub>Built for UX Researchers · Licensed under <a href="LICENSE">Apache 2.0</a></sub>
+<sub>Built by Owen O'Neil for UX Researchers · Independent open-source project, not affiliated with Qualtrics · Licensed under <a href="LICENSE">Apache 2.0</a></sub>
 
 </div>
