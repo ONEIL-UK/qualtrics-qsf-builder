@@ -33,9 +33,13 @@
 
 ---
 
-## Why This Exists
+I've always found it incredibly frustrating that building a robust study in the Qualtrics UI can take longer than planning and recruiting for it.
 
-Hand-clicking complex studies in Qualtrics takes hours and breaks in subtle ways you often only catch after launch. **Qualtrics QSF Builder** turns a plain study brief into a ready-to-import Qualtrics `.qsf` file, automatically checks it for hidden Qualtrics errors before saving, and runs 200 simulated test respondents through your logic and randomization before you ever upload it. Every schema was tested live against Qualtrics 2026 imports, Preview walkthroughs, and CSV exports (including viewing-order `_DO` columns).
+This QSF builder turns a plain study brief into a ready-to-import Qualtrics `.qsf` file with screeners, branching logic, concept batching, randomization, MaxDiff, and Loop & Merge. Before saving, it runs 35+ automatic error checks for hidden Qualtrics import and logic bugs, then sends 200 simulated test respondents through your survey so you know every branch works and every block stays balanced before you upload. Every schema was tested live against Qualtrics 2026 imports, Preview walkthroughs, and CSV exports (including viewing-order `_DO` columns).
+
+---
+
+## Why This Exists
 
 | Workflow | Hand-Clicking Qualtrics UI | Qualtrics QSF Builder |
 |---|---|---|
