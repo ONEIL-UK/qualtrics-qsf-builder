@@ -4,7 +4,7 @@
 
 # Qualtrics QSF Builder
 
-**Build Qualtrics `.qsf` studies with logic, concept batching, Williams Latin Squares, MaxDiff, and Loop & Merge without wrestling the Qualtrics UI.**
+**Build Qualtrics `.qsf` surveys with screeners, branching logic, concept batching, randomization, MaxDiff, and Loop & Merge without wrestling the Qualtrics UI.**
 
 <p>
 <a href="https://github.com/mrmoo-jpg/qualtrics-qsf-builder/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/mrmoo-jpg/qualtrics-qsf-builder/ci.yml?branch=main&label=CI&style=flat-square" alt="CI Status" /></a>
@@ -39,7 +39,7 @@ Hand-clicking complex studies in Qualtrics takes hours and breaks in subtle ways
 
 | Workflow | Hand-Clicking Qualtrics UI | Qualtrics QSF Builder |
 |---|---|---|
-| **Concept Batching & Counterbalancing** | Manually clone blocks, wire randomizer groups, hope carryover balances | Automatically generates exact **Williams Latin Square** or **BIBD** rotations reusing the same concept blocks so every concept lands in clean, consistent export columns |
+| **Concept Testing & Batching** | Manually clone blocks, wire randomizer groups, hope order bias balances out | Show each participant a subset of concepts (or rotate all concepts in a fair, order-balanced sequence) while reusing the same blocks so export columns stay clean |
 | **MaxDiff Studies** | Requires the paid XM add-on or tedious manual matrix setup | Builds balanced versioned `Matrix/MaxDiff` tasks with automatic Best/Worst mutual exclusion |
 | **Logic & Carry Forward** | Easy to hit silent bugs (broken in-page logic, typos in carry-forward rules) | Writes readable question names, converts them reliably, and runs **35+ automatic error checks** before saving the `.qsf` |
 | **Pre-Launch QA** | Click through Preview over and over hoping no branch or block is broken | Runs **200 automated test respondents** through your survey in seconds to verify every block is reachable, screen-outs fire, and randomizer arms stay balanced |
@@ -57,13 +57,13 @@ flowchart TD
     ED --> SCR["Block: Screener (4Q, anchored Other/None + InPageDisplayLogic)"]
     SCR --> BR{"Role = None of the above?"}
     BR -- "Yes" --> SO["Set screenout_reason -> End Survey (Screen-Out + SC element)"]
-    BR -- "No" --> RAND{{"BlockRandomizer: 1 of 6 (EvenPresentation)"}}
-    RAND --> W1["Williams Row 1: C1 -> C2 -> C3"]
-    RAND --> W2["Williams Row 2: C2 -> C3 -> C1"]
-    RAND --> W3["Williams Row 3: C3 -> C1 -> C2"]
-    RAND --> W4["Williams Row 4: C3 -> C2 -> C1"]
-    RAND --> W5["Williams Row 5: C1 -> C3 -> C2"]
-    RAND --> W6["Williams Row 6: C2 -> C1 -> C3"]
+    BR -- "No" --> RAND{{"Randomizer: 1 of 6 balanced orders (Even Presentation)"}}
+    RAND --> W1["Order 1: C1 -> C2 -> C3"]
+    RAND --> W2["Order 2: C2 -> C3 -> C1"]
+    RAND --> W3["Order 3: C3 -> C1 -> C2"]
+    RAND --> W4["Order 4: C3 -> C2 -> C1"]
+    RAND --> W5["Order 5: C1 -> C3 -> C2"]
+    RAND --> W6["Order 6: C2 -> C1 -> C3"]
     W1 & W2 & W3 & W4 & W5 & W6 --> CF["Block: Workflow Prioritization (Carry Forward SelectedChoicesTextEntry, count >= 2)"]
     CF --> LM["Block: Deep Dive (Question Loop & Merge: 2 of N selected)"]
     LM --> END(["End Survey (Complete)"])
@@ -84,13 +84,14 @@ flowchart TD
 
 **Example prompt (works with `/qualtrics-qsf-builder` or natural language):**
 ```text
-/qualtrics-qsf-builder Build a free-trial-safe Qualtrics .qsf concept test for 3 onboarding flows
-(Guided Checklist, Interactive Sandbox, AI Setup Wizard) using a Williams Balanced Latin Square.
-Include a forced workspace-setup screener with screen-out tracking, anchored Other/None pain points,
-a conditional Carry Forward rank-order question (only if 2+ selected), page timing, an in-page
-follow-up if clarity is 2 or lower, and UMUX-Lite + NPS. After compiling and running the 200-run
-simulator, run a fresh-context review subagent to audit the codebook, Mermaid flow, and logic for
-screener loopholes, leading wording, or analysis gaps, fix any issues, and hand me the final .qsf.
+/qualtrics-qsf-builder Build a Qualtrics .qsf concept test for 3 onboarding flows
+(Guided Checklist, Interactive Sandbox, AI Setup Wizard) rotated in a balanced order to prevent
+order bias. Include a forced workspace-setup screener with screen-out tracking, anchored
+Other/None pain points, a conditional Carry Forward rank-order question (only if 2+ selected),
+page timing, an in-page follow-up if clarity is 2 or lower, and UMUX-Lite + NPS. After building
+and running 200 simulated test respondents, run a fresh-context review subagent to audit the
+codebook, flow diagram, and logic for screener loopholes, leading wording, or analysis gaps,
+fix any issues, and hand me the final .qsf.
 ```
 
 ### Install in Claude Code
@@ -128,7 +129,7 @@ python3 skills/qualtrics-qsf-builder/scripts/qsf_inspect.py study.qsf --mermaid 
 
 | Template | Modes / Options | What It Builds |
 |---|---|---|
-| **`concept_batcher`** | `flat_k_of_n`, `grouped_batches`, `williams_latin_square`, `bibd` | Balanced `Group`s inside a Qualtrics Randomizer (`Evenly Present Elements` on) reusing concept blocks, with page timers plus `assigned_batch` and `concept_order` Embedded Data |
+| **`concept_batcher`** | Show K-of-N (`flat_k_of_n`), grouped batches (`grouped_batches`), fair subset pairs (`bibd`), or order-balanced rotation (`williams_latin_square`) | Balanced concept groups inside a Qualtrics Randomizer (`Evenly Present Elements` on) reusing concept blocks, with page timers plus `assigned_batch` and `concept_order` Embedded Data |
 | **`maxdiff`** | `items`, `items_per_set`, `tasks_per_respondent`, `versions` | Balanced versioned `Matrix/MaxDiff` tasks (`ExclusiveAnswer: true` on all rows and columns) with clean `md_v{v}_t{t}` export tags |
 | **`ab_factorial`** | Any combination of experimental factors + `{{factor}}` templates | All factor combinations balanced across a single Randomizer with clean factor `EmbeddedData` columns |
 | **`ux_scale`** | `SUS`, `UMUX_LITE`, `CSAT`, `NPS`, `HEART` (5 dimensions) | Standard scale wording, exact numeric recodes (including SUS reverse-coding), and optional native Qualtrics Scoring |
@@ -189,7 +190,7 @@ If this saved you time in Qualtrics, star the repo or share it with other UX res
 <p>
 <a href="https://github.com/mrmoo-jpg/qualtrics-qsf-builder"><img src="https://img.shields.io/badge/Star_on_GitHub-qualtrics--qsf--builder-0f172a?style=for-the-badge&logo=github&logoColor=f59e0b" alt="Star on GitHub" /></a>
 <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgithub.com%2Fmrmoo-jpg%2Fqualtrics-qsf-builder"><img src="https://img.shields.io/badge/Share_on_LinkedIn-UX_Research-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="Share on LinkedIn" /></a>
-<a href="https://x.com/intent/tweet?text=Open-source%20Qualtrics%20QSF%20Builder%20for%20UX%20Researchers%20(logic%2C%20Williams%20Latin%20Square%20concept%20batching%2C%20MaxDiff%2C%20Loop%20%26%20Merge%2C%20linter%20%26%20simulator)%3A&url=https%3A%2F%2Fgithub.com%2Fmrmoo-jpg%2Fqualtrics-qsf-builder"><img src="https://img.shields.io/badge/Share_on_X-Post-000000?style=for-the-badge&logo=x&logoColor=white" alt="Share on X" /></a>
+<a href="https://x.com/intent/tweet?text=Open-source%20Qualtrics%20QSF%20Builder%20for%20UX%20Researchers%20(screeners%2C%20branching%2C%20concept%20batching%2C%20MaxDiff%2C%20Loop%20%26%20Merge%2C%20auto%20QA)%3A&url=https%3A%2F%2Fgithub.com%2Fmrmoo-jpg%2Fqualtrics-qsf-builder"><img src="https://img.shields.io/badge/Share_on_X-Post-000000?style=for-the-badge&logo=x&logoColor=white" alt="Share on X" /></a>
 <a href="https://github.com/mrmoo-jpg/qualtrics-qsf-builder/issues/new"><img src="https://img.shields.io/badge/Request_a_Pattern-Issues-14b8a6?style=for-the-badge&logo=github&logoColor=white" alt="Request a Study Pattern" /></a>
 </p>
 
