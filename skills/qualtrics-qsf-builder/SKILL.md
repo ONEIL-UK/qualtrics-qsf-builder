@@ -37,9 +37,14 @@ Turn a UX or quantitative research study design into a verified, import-ready Qu
    ```
    Verify zero unreachable blocks or questions, accurate screen-out routing, balanced randomizer/batch/version counts, valid Loop & Merge bounds, and zero unresolved piped-text warnings.
 
-5. **Deliver outputs with clear Qualtrics upload steps.** Hand back:
-   - The compiled `.qsf` file, the Mermaid flow diagram (`study_flow.mmd`), and the codebook (`study_codebook.md`).
-   - Upload instructions: in Qualtrics, open **Projects → Create project → Survey → Get started**, create or open a blank survey, then go to **Tools → Import/Export → Import Survey…** and upload the `.qsf`.
+5. **Run an independent methodological and logic review (fresh-context subagent when available):**
+   - Spawn a fresh subagent (in Claude Code, Antigravity, or any multi-agent surface; otherwise perform an explicit adversarial self-review pass) given ONLY the original user brief, `study_codebook.md`, `study_flow.mmd`, and simulator output.
+   - Have it audit for research flaws that pass technical linting: leading or double-barreled question wording, unbalanced scales, screener loopholes (blank or edge selections bypassing exclusion), missing `SelectedChoicesCount >= 2` guards before ranking carry-forwards, missing `EmbeddedData` tags needed for analysis (`assigned_batch`, `concept_order`, `screenout_reason`), and mobile matrix fatigue.
+   - Fix any blocking finding, re-compile, re-lint, and re-simulate before delivery.
+
+6. **Deliver outputs with clear Qualtrics upload steps.** Hand back:
+   - The compiled `.qsf` file, the Mermaid flow diagram (`study_flow.mmd`), the codebook (`study_codebook.md`), and a 3-bullet summary of what the review pass caught or confirmed.
+   - Upload instructions: in Qualtrics, open **Create new project > Survey > Get started > Import a QSF file**, select the `.qsf`, and click **Create project** (or **Tools > Import/Export > Import Survey** inside an open survey).
    - Remind the researcher to click **Preview** to smoke-test logic on desktop and mobile, and to enable **"Export viewing order data for randomized surveys"** when exporting CSV data so `_DO` columns are included.
 
 ## Workflow: Inspect, Lint, or Debug an Existing `.qsf`

@@ -74,11 +74,24 @@ flowchart TD
 ## Quick Start
 
 ### Claude Desktop App & Claude.ai
-1. Download **[`qualtrics-qsf-builder-v2.zip`](https://github.com/mrmoo-jpg/qualtrics-qsf-builder/releases/download/v2.0.0/qualtrics-qsf-builder-v2.zip)** from Releases.
-2. In Claude Desktop or Claude.ai, open **Settings > Capabilities** and toggle ON **Code execution and file creation**.
-3. Open **Customize > Skills > `+` > Upload a skill**, select `qualtrics-qsf-builder-v2.zip`, and toggle it **ON**.
-4. Prompt Claude naturally:
-   > *"Build a free-trial-safe Qualtrics `.qsf` concept test for 3 onboarding flows using a Williams Latin Square, with a forced screener, page timing, an in-page clarity follow-up, and UMUX-Lite."*
+
+- **Option 1: Search the Official Claude Directory (1-click install)**
+  Open **Customize > Browse Directory**, search **"Qualtrics QSF Builder"**, and click **Install**. *(Submitted for Anthropic review; installs the zero-script Directory edition.)*
+- **Option 2: Manual ZIP Upload (available immediately, includes the bundled Python compiler, linter, and simulator)**
+  1. Download **[`qualtrics-qsf-builder-v2.zip`](https://github.com/mrmoo-jpg/qualtrics-qsf-builder/releases/download/v2.0.0/qualtrics-qsf-builder-v2.zip)** from Releases.
+  2. Open **Settings > Capabilities** and toggle ON **Code execution and file creation**.
+  3. Open **Customize > Skills > `+` > Upload a skill**, select `qualtrics-qsf-builder-v2.zip`, and toggle it **ON**.
+
+**Example prompt (works with `/qualtrics-qsf-builder` or natural language):**
+```text
+/qualtrics-qsf-builder Build a free-trial-safe Qualtrics .qsf concept test for 3 onboarding flows
+(Guided Checklist, Interactive Sandbox, AI Setup Wizard) using a Williams Balanced Latin Square.
+Include a forced workspace-setup screener with screen-out tracking, anchored Other/None pain points,
+a conditional Carry Forward rank-order question (only if 2+ selected), page timing, an in-page
+follow-up if clarity is 2 or lower, and UMUX-Lite + NPS. After compiling and running the 200-run
+simulator, run a fresh-context review subagent to audit the codebook, Mermaid flow, and logic for
+screener loopholes, leading wording, or analysis gaps, fix any issues, and hand me the final .qsf.
+```
 
 ### Install in Claude Code
 ```text

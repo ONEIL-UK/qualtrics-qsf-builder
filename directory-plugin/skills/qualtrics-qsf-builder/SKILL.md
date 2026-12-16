@@ -44,14 +44,21 @@ Read `references/qsf-schema-reference.md` for exact verified JSON payloads and `
    - Screen-out `EndSurvey` nodes pair with a top-level `Element: "SC"` (`{"FL_<id>": 0, "ID": "Screen-Out"}`).
    - `RandomizeQuestions` uses `"false"`, `"RandomWithXPerPage"`, `"RandomWithOnlyX"`, or `"Advanced"` (NEVER `"RandomAll"` or `"None"`), with `EvenPresentation` as a **sibling** of `Advanced`.
 
-### 4. Deliver Complete Package
+### 4. Run an Independent Methodological & Logic Review
+Before handing over the final `.qsf`, run a separate review pass (spawn a fresh-context review subagent where supported, or run an explicit adversarial self-audit in single-agent chat) checking the codebook, Mermaid flow, and `.qsf` against the original study brief for:
+- Leading or double-barreled wording, unbalanced scale anchors, or mobile matrix fatigue.
+- Screener loopholes (unforced routing items, missing `screenout_reason` tags, or unreachable branches).
+- Missing `SelectedChoicesCount >= 2` guards before carry-forward Rank Order questions, unanchored `"Other"`/`"None of the above"` choices, or missing `EmbeddedData` batch/order columns needed for analysis.
+- Fix any blocker and re-verify the self-audit checklist before delivery.
+
+### 5. Deliver Complete Package
 Always deliver:
 1. The validated `.qsf` file (UTF-8, no BOM).
 2. A **Mermaid `flowchart TD` diagram** of the Survey Flow (blocks, screen-outs, randomizers, batches).
-3. A **Markdown Codebook** (Embedded Data, Scoring Categories, every `QID` / `DataExportTag`, recodes, validation, and logic summary).
-4. **Qualtrics Upload Steps:** *Create new project → Survey → Get started → Import a QSF file → Create project*, plus a reminder to check *"Export viewing order data for randomized surveys"* when exporting CSVs.
+3. A **Markdown Codebook** (Embedded Data, Scoring Categories, every `QID` / `DataExportTag`, recodes, validation, and logic summary) plus a brief summary of what the review pass caught or confirmed.
+4. **Qualtrics Upload Steps:** *Create new project > Survey > Get started > Import a QSF file > Create project*, plus a reminder to check *"Export viewing order data for randomized surveys"* when exporting CSVs.
 
-### 5. Debugging an Existing `.qsf`
+### 6. Debugging an Existing `.qsf`
 When a user uploads a broken `.qsf` or gets *"Something went wrong and the project wasn't created"*:
 1. Audit it against every rule in `references/qsf-quirks-and-tiers.md` (handling both dict and list `BL.Payload`).
 2. Remind them that Chrome DevTools → **Network** → `POST /survey-projects/v1/projects/import` reveals the exact `ESDEF10` JSON path or `HTTP 403`/`500` permission message hidden behind the generic banner.
