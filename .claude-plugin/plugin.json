@@ -20,5 +20,5 @@
     "batching",
     "loop-and-merge"
   ],
-  "skills": "skills/"
+  "skills": "./skills/"
 }

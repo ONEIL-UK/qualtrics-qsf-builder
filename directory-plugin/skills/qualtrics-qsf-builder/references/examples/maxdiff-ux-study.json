@@ -1,0 +1,351 @@
+{
+  "survey": {
+    "title": "Harbor Calendar — Feature Prioritization & Usability Benchmark",
+    "language": "EN",
+    "languages": ["EN", "ES"],
+    "tier": "free",
+    "layout": "classic",
+    "options": {
+      "back_button": true,
+      "save_and_continue": true,
+      "progress_bar": "Text",
+      "anonymize_responses": false,
+      "ballot_box_stuffing": false,
+      "recaptcha_v3": false,
+      "header_html": "",
+      "next_button": "",
+      "previous_button": ""
+    }
+  },
+  "embedded_data": [
+    {
+      "name": "participant_id",
+      "source": "url"
+    },
+    {
+      "name": "maxdiff_version",
+      "type": "nominal",
+      "value": ""
+    },
+    {
+      "name": "screenout_reason",
+      "type": "string",
+      "value": ""
+    }
+  ],
+  "scoring_categories": [
+    {
+      "id": "sus_score",
+      "name": "SUS_Score",
+      "description": "System Usability Scale score for Harbor Calendar"
+    }
+  ],
+  "blocks": {
+    "screener": {
+      "title": "Screener",
+      "randomize_questions": null,
+      "loop_and_merge": null,
+      "questions": [
+        {
+          "id": "q_welcome",
+          "type": "db",
+          "text": "<p><strong>Welcome to the Harbor Calendar Feature &amp; Usability Study.</strong></p><p>Help us prioritize upcoming scheduling features and benchmark the usability of Harbor Calendar. You can switch languages at any time using the selector at the top right.</p>",
+          "translations": {
+            "ES": {
+              "text": "<p><strong>Bienvenido al estudio de funciones y usabilidad de Harbor Calendar.</strong></p><p>Ayúdenos a priorizar las próximas funciones de programación y evaluar la usabilidad de Harbor Calendar. Puede cambiar de idioma en cualquier momento con el selector superior derecho.</p>"
+            }
+          }
+        },
+        {
+          "type": "page_break"
+        },
+        {
+          "id": "q_meetings_per_week",
+          "export_tag": "meetings_per_week",
+          "type": "te_single",
+          "text": "In a typical work week, approximately how many meetings or appointments do you schedule or manage? (Enter a whole number between 0 and 100)",
+          "required": "force",
+          "validation": {
+            "type": "number",
+            "min": 0,
+            "max": 100,
+            "decimals": 0
+          },
+          "translations": {
+            "ES": {
+              "text": "En una semana laboral típica, ¿cuántas reuniones o citas programa o gestiona aproximadamente? (Ingrese un número entero entre 0 y 100)"
+            }
+          }
+        },
+        {
+          "type": "page_break"
+        },
+        {
+          "id": "q_calendar_use",
+          "export_tag": "calendar_use_freq",
+          "type": "mc_single",
+          "text": "How often do you currently use Harbor Calendar?",
+          "required": "force",
+          "choices": [
+            {
+              "id": "daily",
+              "label": "Every day",
+              "recode": 4,
+              "export_tag": "daily"
+            },
+            {
+              "id": "weekly",
+              "label": "A few times a week",
+              "recode": 3,
+              "export_tag": "weekly"
+            },
+            {
+              "id": "monthly",
+              "label": "A few times a month",
+              "recode": 2,
+              "export_tag": "monthly"
+            },
+            {
+              "id": "never",
+              "label": "I have never used Harbor Calendar",
+              "recode": 1,
+              "export_tag": "never",
+              "exclusive": true
+            }
+          ],
+          "skip_logic": [
+            {
+              "when": {
+                "q": "q_calendar_use",
+                "op": "selected",
+                "choice": "never"
+              },
+              "to": "end_of_block"
+            }
+          ],
+          "translations": {
+            "ES": {
+              "text": "¿Con qué frecuencia utiliza actualmente Harbor Calendar?",
+              "choices": {
+                "daily": "Todos los días",
+                "weekly": "Varias veces por semana",
+                "monthly": "Varias veces al mes",
+                "never": "Nunca he usado Harbor Calendar"
+              }
+            }
+          }
+        },
+        {
+          "type": "page_break"
+        },
+        {
+          "id": "q_primary_device",
+          "export_tag": "primary_device",
+          "type": "mc_single",
+          "text": "Which device do you use most often to manage Harbor Calendar?",
+          "required": "force",
+          "choices": [
+            {
+              "id": "desktop",
+              "label": "Desktop web app",
+              "recode": 1
+            },
+            {
+              "id": "mobile",
+              "label": "Mobile app",
+              "recode": 2
+            },
+            {
+              "id": "both",
+              "label": "Both equally",
+              "recode": 3
+            }
+          ],
+          "translations": {
+            "ES": {
+              "text": "¿Qué dispositivo utiliza con mayor frecuencia para gestionar Harbor Calendar?",
+              "choices": {
+                "desktop": "Aplicación web de escritorio",
+                "mobile": "Aplicación móvil",
+                "both": "Ambos por igual"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "card_sort_and_nps": {
+      "title": "Navigation Sort & Overall Loyalty",
+      "randomize_questions": null,
+      "loop_and_merge": null,
+      "questions": [
+        {
+          "id": "q_feature_sort",
+          "export_tag": "calendar_card_sort",
+          "type": "pgr",
+          "text": "Drag each Harbor Calendar workflow into the sidebar group where you would expect to find it:",
+          "required": "force",
+          "items": [
+            {
+              "id": "recurring_syncs",
+              "label": "Recurring team syncs"
+            },
+            {
+              "id": "client_calls",
+              "label": "External client calls"
+            },
+            {
+              "id": "focus_sprints",
+              "label": "Deep focus sprints"
+            },
+            {
+              "id": "out_of_office",
+              "label": "Out-of-office & travel blocks"
+            },
+            {
+              "id": "reminders",
+              "label": "Quick personal reminders"
+            },
+            {
+              "id": "milestones",
+              "label": "Project launch milestones"
+            }
+          ],
+          "groups": [
+            "Core Schedule",
+            "Protected Time",
+            "Reference Only"
+          ]
+        },
+        {
+          "type": "page_break"
+        },
+        {
+          "id": "q_nps",
+          "export_tag": "harbor_nps",
+          "type": "nps",
+          "text": "How likely are you to recommend Harbor Calendar to a colleague or friend?",
+          "required": "force",
+          "low_label": "Not at all likely",
+          "high_label": "Extremely likely",
+          "translations": {
+            "ES": {
+              "text": "¿Qué tan probable es que recomiende Harbor Calendar a un colega o amigo?"
+            }
+          }
+        },
+        {
+          "type": "page_break"
+        },
+        {
+          "id": "q_summary_score",
+          "export_tag": "sus_summary_display",
+          "type": "db",
+          "text": "<p>Thank you for completing the Harbor Calendar benchmark study!</p><p>Your raw usability scale total for this session was <strong>${score:sus_score}</strong> across ${score:sus_score:items} items. Click Next to finish and submit your responses.</p>",
+          "translations": {
+            "ES": {
+              "text": "<p>¡Gracias por completar el estudio de evaluación de Harbor Calendar!</p><p>Su puntuación bruta de usabilidad en esta sesión fue <strong>${score:sus_score}</strong> en ${score:sus_score:items} elementos. Haga clic en Siguiente para finalizar y enviar sus respuestas.</p>"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "macros": [
+    {
+      "type": "maxdiff",
+      "id": "feature_maxdiff",
+      "items": [
+        {
+          "id": "smart_buffers",
+          "label": "Automatic travel and break buffers between meetings"
+        },
+        {
+          "id": "timezone_strip",
+          "label": "Side-by-side multi-time-zone scheduling strip"
+        },
+        {
+          "id": "focus_blocks",
+          "label": "Auto-protected deep focus time blocks"
+        },
+        {
+          "id": "one_click_polls",
+          "label": "One-click availability polls for external guests"
+        },
+        {
+          "id": "agenda_digest",
+          "label": "Morning agenda digest with linked meeting docs"
+        },
+        {
+          "id": "room_finder",
+          "label": "Instant conference room and hybrid link finder"
+        },
+        {
+          "id": "conflict_resolver",
+          "label": "Smart reschedule suggestions for double-bookings"
+        },
+        {
+          "id": "time_audit",
+          "label": "Weekly time-allocation analytics by project"
+        }
+      ],
+      "items_per_set": 4,
+      "tasks_per_respondent": 6,
+      "versions": 4,
+      "best_label": "Most valuable",
+      "worst_label": "Least valuable",
+      "prompt": "Among these four Harbor Calendar features, which is MOST valuable and which is LEAST valuable to your weekly workflow?",
+      "version_field": "maxdiff_version",
+      "force_response": true
+    },
+    {
+      "type": "ux_scale",
+      "id": "sus_benchmark",
+      "scale": "SUS",
+      "product_name": "Harbor Calendar",
+      "scoring_category": "sus_score"
+    }
+  ],
+  "flow": [
+    {
+      "block": "screener"
+    },
+    {
+      "branch": {
+        "description": "Screen out respondents who have never used Harbor Calendar",
+        "if": {
+          "q": "q_calendar_use",
+          "op": "selected",
+          "choice": "never"
+        },
+        "then": [
+          {
+            "set_embedded": {
+              "screenout_reason": "non_user"
+            }
+          },
+          {
+            "end_survey": {
+              "screenout": true,
+              "screenout_name": "Non-User",
+              "count_quotas": false,
+              "redirect_url": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "macro": "feature_maxdiff"
+    },
+    {
+      "macro": "sus_benchmark"
+    },
+    {
+      "block": "card_sort_and_nps"
+    },
+    {
+      "end_survey": {}
+    }
+  ]
+}
