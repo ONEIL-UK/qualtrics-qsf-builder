@@ -1,0 +1,24 @@
+{
+  "name": "qualtrics-qsf-builder",
+  "displayName": "Qualtrics QSF Builder",
+  "version": "2.0.0",
+  "description": "Build, validate, simulate, and debug Qualtrics .qsf surveys with screeners, branching, concept batching, randomization, MaxDiff, Loop & Merge, and UX scales.",
+  "author": {
+    "name": "mrmoo-jpg",
+    "url": "https://github.com/mrmoo-jpg/qualtrics-qsf-builder"
+  },
+  "homepage": "https://github.com/mrmoo-jpg/qualtrics-qsf-builder",
+  "repository": "https://github.com/mrmoo-jpg/qualtrics-qsf-builder",
+  "license": "Apache-2.0",
+  "keywords": [
+    "qualtrics",
+    "qsf",
+    "ux-research",
+    "survey",
+    "maxdiff",
+    "randomization",
+    "batching",
+    "loop-and-merge"
+  ],
+  "skills": "skills/"
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "qualtrics-qsf-builder-marketplace",
+  "description": "Open-source UX research skill and compiler for building, linting, and simulating Qualtrics .qsf surveys.",
+  "owner": {
+    "name": "mrmoo-jpg",
+    "url": "https://github.com/mrmoo-jpg/qualtrics-qsf-builder"
+  },
+  "plugins": [
+    {
+      "name": "qualtrics-qsf-builder",
+      "source": "./",
+      "description": "Build, validate, simulate, and debug Qualtrics .qsf surveys with screeners, branching, concept batching, randomization, MaxDiff, Loop & Merge, and UX scales.",
+      "version": "2.0.0",
+      "license": "Apache-2.0",
+      "keywords": [
+        "qualtrics",
+        "qsf",
+        "ux-research",
+        "survey",
+        "maxdiff",
+        "randomization",
+        "batching"
+      ]
+    }
+  ]
+}

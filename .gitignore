@@ -1,0 +1,17 @@
+# Local calibration exports & QA scratch (contain account-specific exports; never commit)
+calibration/
+qa_run/
+CONTRACT.md
+
+# Packaged release archives (attach to GitHub Releases instead of committing)
+dist/
+*.skill
+*.zip
+
+# Python & OS artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.DS_Store

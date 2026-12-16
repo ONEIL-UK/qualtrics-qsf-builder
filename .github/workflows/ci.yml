@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Compile-check all scripts (zero external dependencies)
+        run: python3 -m py_compile skills/qualtrics-qsf-builder/scripts/*.py tests/test_suite.py
+
+      - name: Run 47-test automated suite
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Validate plugin and marketplace manifests
+        run: |
+          python3 -c '
+          import json
+          for p in (".claude-plugin/plugin.json", ".claude-plugin/marketplace.json"):
+              with open(p, encoding="utf-8") as f:
+                  json.load(f)
+          print("Manifests valid JSON.")
+          '

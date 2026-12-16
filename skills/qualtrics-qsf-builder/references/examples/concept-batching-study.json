@@ -1,0 +1,476 @@
+{
+  "survey": {
+    "title": "Northstar Notes — Concept Evaluation Study",
+    "language": "EN",
+    "languages": ["EN"],
+    "tier": "free",
+    "layout": "classic",
+    "options": {
+      "back_button": true,
+      "save_and_continue": true,
+      "progress_bar": "Text",
+      "anonymize_responses": false,
+      "ballot_box_stuffing": false,
+      "recaptcha_v3": false,
+      "header_html": "",
+      "next_button": "",
+      "previous_button": ""
+    }
+  },
+  "embedded_data": [
+    {
+      "name": "participant_id",
+      "source": "url"
+    },
+    {
+      "name": "study_wave",
+      "type": "string",
+      "value": "wave_1"
+    },
+    {
+      "name": "assigned_batch",
+      "type": "nominal",
+      "value": ""
+    },
+    {
+      "name": "concept_order",
+      "type": "nominal",
+      "value": ""
+    },
+    {
+      "name": "screenout_reason",
+      "type": "string",
+      "value": ""
+    }
+  ],
+  "scoring_categories": [],
+  "blocks": {
+    "screener": {
+      "title": "Screener",
+      "randomize_questions": null,
+      "loop_and_merge": null,
+      "questions": [
+        {
+          "id": "q_intro",
+          "type": "db",
+          "text": "<p><strong>Welcome to the Northstar Notes Product Research Study.</strong></p><p>We are evaluating three early workflow concepts for Northstar Notes, a collaborative workspace app. This survey takes about 6 minutes and your feedback directly shapes what we build next.</p>"
+        },
+        {
+          "type": "page_break"
+        },
+        {
+          "id": "q_role",
+          "export_tag": "screener_role",
+          "type": "mc_single",
+          "text": "Which of the following best describes your primary role in a collaborative workspace?",
+          "required": "force",
+          "randomize_choices": {
+            "type": "advanced",
+            "anchor_last": ["other", "none"]
+          },
+          "choices": [
+            {
+              "id": "pm",
+              "label": "Product Manager",
+              "recode": 1,
+              "export_tag": "pm"
+            },
+            {
+              "id": "designer",
+              "label": "Product Designer",
+              "recode": 2,
+              "export_tag": "designer"
+            },
+            {
+              "id": "engineer",
+              "label": "Software Engineer",
+              "recode": 3,
+              "export_tag": "engineer"
+            },
+            {
+              "id": "researcher",
+              "label": "UX Researcher",
+              "recode": 4,
+              "export_tag": "researcher"
+            },
+            {
+              "id": "other",
+              "label": "Other collaborative role (please specify)",
+              "recode": 98,
+              "export_tag": "other",
+              "text_entry": true,
+              "text_entry_required": true
+            },
+            {
+              "id": "none",
+              "label": "None of the above",
+              "recode": 99,
+              "export_tag": "none",
+              "exclusive": true
+            }
+          ]
+        },
+        {
+          "id": "q_pm_teams",
+          "export_tag": "pm_team_count",
+          "type": "te_single",
+          "text": "How many cross-functional product teams do you currently coordinate?",
+          "required": "request",
+          "validation": {
+            "type": "number",
+            "min": 1,
+            "max": 50,
+            "decimals": 0
+          },
+          "in_page_if": {
+            "q": "q_role",
+            "op": "selected",
+            "choice": "pm"
+          }
+        },
+        {
+          "type": "page_break"
+        },
+        {
+          "id": "q_workflows",
+          "export_tag": "weekly_workflows",
+          "type": "mc_multi",
+          "text": "Which workspace workflows do you manage at least once a week? (Select 1 to 3)",
+          "required": "force",
+          "validation": {
+            "type": "choice_range",
+            "min": 1,
+            "max": 3
+          },
+          "randomize_choices": {
+            "type": "advanced",
+            "anchor_last": ["other"]
+          },
+          "choices": [
+            {
+              "id": "meeting_notes",
+              "label": "Meeting notes and action items",
+              "recode": 1,
+              "export_tag": "meeting_notes"
+            },
+            {
+              "id": "project_specs",
+              "label": "Project specs and roadmaps",
+              "recode": 2,
+              "export_tag": "project_specs"
+            },
+            {
+              "id": "design_reviews",
+              "label": "Design critiques and feedback threads",
+              "recode": 3,
+              "export_tag": "design_reviews"
+            },
+            {
+              "id": "sprint_planning",
+              "label": "Sprint and milestone planning",
+              "recode": 4,
+              "export_tag": "sprint_planning"
+            },
+            {
+              "id": "knowledge_base",
+              "label": "Team wiki and knowledge base",
+              "recode": 5,
+              "export_tag": "knowledge_base"
+            },
+            {
+              "id": "other",
+              "label": "Other workflow (please specify)",
+              "recode": 98,
+              "export_tag": "other",
+              "text_entry": true,
+              "text_entry_required": true
+            }
+          ]
+        }
+      ]
+    },
+    "workflow_prioritization": {
+      "title": "Workflow Prioritization",
+      "randomize_questions": null,
+      "loop_and_merge": null,
+      "questions": [
+        {
+          "id": "q_rank_workflows",
+          "export_tag": "rank_workflows",
+          "type": "rank_order",
+          "text": "Drag to rank your selected workflows from most frustrating today (1) to least frustrating:",
+          "required": "force",
+          "carry_forward": {
+            "from": "q_workflows",
+            "mode": "selected_text"
+          },
+          "display_if": {
+            "q": "q_workflows",
+            "field": "count",
+            "op": "gte",
+            "value": "2"
+          }
+        },
+        {
+          "type": "page_break"
+        },
+        {
+          "id": "q_top_painpoint",
+          "export_tag": "top_painpoint",
+          "type": "mc_single",
+          "text": "Which of your weekly workflows needs the most urgent improvement in Northstar Notes?",
+          "required": "force",
+          "carry_forward": {
+            "from": "q_workflows",
+            "mode": "selected_text"
+          },
+          "choices": [
+            {
+              "id": "none_of_these",
+              "label": "None of these",
+              "recode": 99,
+              "export_tag": "none_of_these",
+              "exclusive": true
+            }
+          ]
+        }
+      ]
+    },
+    "workflow_deep_dive": {
+      "title": "Workflow Deep Dive",
+      "randomize_questions": null,
+      "loop_and_merge": {
+        "mode": "question",
+        "from": "q_workflows",
+        "source_mode": "selected_text",
+        "randomize": "subset",
+        "subset_count": 2
+      },
+      "questions": [
+        {
+          "id": "q_loop_satisfaction",
+          "export_tag": "loop_satisfaction",
+          "type": "mc_single",
+          "text": "Thinking about <strong>${lm:1}</strong> (workflow ${lm:current} of ${lm:total}), how satisfied are you with your current setup?",
+          "required": "force",
+          "choices": [
+            {
+              "id": "very_dissatisfied",
+              "label": "Very dissatisfied",
+              "recode": 1
+            },
+            {
+              "id": "dissatisfied",
+              "label": "Somewhat dissatisfied",
+              "recode": 2
+            },
+            {
+              "id": "neutral",
+              "label": "Neither satisfied nor dissatisfied",
+              "recode": 3
+            },
+            {
+              "id": "satisfied",
+              "label": "Somewhat satisfied",
+              "recode": 4
+            },
+            {
+              "id": "very_satisfied",
+              "label": "Very satisfied",
+              "recode": 5
+            }
+          ]
+        },
+        {
+          "id": "q_loop_friction",
+          "export_tag": "loop_friction",
+          "type": "te_multi",
+          "text": "What is the biggest friction point you run into when handling <strong>${lm:1}</strong>?",
+          "required": "none"
+        }
+      ]
+    }
+  },
+  "macros": [
+    {
+      "type": "concept_batcher",
+      "id": "concept_study",
+      "mode": "williams_latin_square",
+      "batch_size": 3,
+      "even_presentation": true,
+      "batch_field": "assigned_batch",
+      "order_field": "concept_order",
+      "include_timing": true,
+      "concepts": [
+        {
+          "id": "smart_summaries",
+          "title": "Smart Summaries",
+          "description": "Automatically condenses long meeting threads and project docs into a 3-bullet executive brief with owner tags and due dates.",
+          "image_url": null
+        },
+        {
+          "id": "timeline_view",
+          "title": "Timeline View",
+          "description": "Transforms any workspace folder into an interactive milestone timeline that highlights dependencies, blockers, and schedule drift.",
+          "image_url": null
+        },
+        {
+          "id": "focus_mode",
+          "title": "Focus Mode",
+          "description": "Silences sidebar notifications and collapses off-topic comment threads so you can draft specs in a distraction-free canvas.",
+          "image_url": null
+        }
+      ],
+      "evaluation_questions": [
+        {
+          "id": "eval_likert",
+          "type": "matrix_likert",
+          "text": "How strongly do you agree or disagree with each statement about this concept?",
+          "required": "force",
+          "rows": [
+            {
+              "id": "clear",
+              "label": "The value of this concept is immediately clear",
+              "export_tag": "clear"
+            },
+            {
+              "id": "useful",
+              "label": "This feature would save me meaningful time each week",
+              "export_tag": "useful"
+            },
+            {
+              "id": "adopt",
+              "label": "I would adopt this feature in my weekly workflow",
+              "export_tag": "adopt"
+            }
+          ],
+          "answers": [
+            {
+              "id": "sd",
+              "label": "Strongly disagree",
+              "recode": 1
+            },
+            {
+              "id": "d",
+              "label": "Somewhat disagree",
+              "recode": 2
+            },
+            {
+              "id": "n",
+              "label": "Neither agree nor disagree",
+              "recode": 3
+            },
+            {
+              "id": "a",
+              "label": "Somewhat agree",
+              "recode": 4
+            },
+            {
+              "id": "sa",
+              "label": "Strongly agree",
+              "recode": 5
+            }
+          ]
+        },
+        {
+          "id": "eval_bipolar",
+          "type": "matrix_bipolar",
+          "text": "How would you rate this concept on each pair of opposing qualities?",
+          "required": "force",
+          "rows": [
+            {
+              "id": "ease",
+              "left": "Overwhelming",
+              "right": "Effortless"
+            },
+            {
+              "id": "novelty",
+              "left": "Familiar",
+              "right": "Innovative"
+            },
+            {
+              "id": "essentiality",
+              "left": "Niche",
+              "right": "Essential"
+            }
+          ],
+          "answers": [
+            {
+              "id": "p1",
+              "label": "1",
+              "recode": 1
+            },
+            {
+              "id": "p2",
+              "label": "2",
+              "recode": 2
+            },
+            {
+              "id": "p3",
+              "label": "3",
+              "recode": 3
+            },
+            {
+              "id": "p4",
+              "label": "4",
+              "recode": 4
+            },
+            {
+              "id": "p5",
+              "label": "5",
+              "recode": 5
+            }
+          ]
+        },
+        {
+          "id": "eval_open",
+          "type": "te_multi",
+          "text": "What stands out most—positively or negatively—about this concept?",
+          "required": "request"
+        }
+      ]
+    }
+  ],
+  "flow": [
+    {
+      "block": "screener"
+    },
+    {
+      "branch": {
+        "description": "Screen out respondents without an eligible workspace role",
+        "if": {
+          "q": "q_role",
+          "op": "selected",
+          "choice": "none"
+        },
+        "then": [
+          {
+            "set_embedded": {
+              "screenout_reason": "role_ineligible"
+            }
+          },
+          {
+            "end_survey": {
+              "screenout": true,
+              "screenout_name": "Role Ineligible",
+              "count_quotas": false,
+              "redirect_url": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "macro": "concept_study"
+    },
+    {
+      "block": "workflow_prioritization"
+    },
+    {
+      "block": "workflow_deep_dive"
+    },
+    {
+      "end_survey": {}
+    }
+  ]
+}
